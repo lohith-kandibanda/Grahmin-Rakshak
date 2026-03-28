@@ -1,0 +1,42 @@
+{
+  "version": "1.0",
+  "lastUpdated": "2026-03-23",
+  "conditions": [
+    {
+      "id": "C001",
+      "name": "Mosquito-Borne Fever (Suspected Dengue/Malaria)",
+      "keywords": ["fever", "chills", "shivering", "headache", "joint pain", "vomiting", "rash", "sweating"],
+      "redFlags": ["bleeding", "severe abdominal pain", "breathing difficulty", "unconsciousness"],
+      "rules": {
+        "High": {
+          "condition": "Contains ANY redFlag OR contains > 3 keywords",
+          "action": "CRITICAL: High risk of severe Dengue/Malaria. Go to PHC immediately.",
+          "firstAid": "Do not give Aspirin/Ibuprofen. Keep the patient hydrated with ORS."
+        },
+        "Moderate": {
+          "condition": "Contains 2-3 keywords",
+          "action": "Moderate risk of vector-borne fever. Visit a doctor within 24 hours.",
+          "firstAid": "Rest, paracetamol for fever, and sponge baths."
+        },
+        "Low": {
+          "condition": "Contains 1 keyword",
+          "action": "Low risk. Monitor symptoms.",
+          "firstAid": "Rest and stay hydrated. If fever persists for 3 days, visit a clinic."
+        }
+      }
+    },
+    {
+      "id": "C002",
+      "name": "Snake Bite",
+      "keywords": ["snake", "bitten", "fang marks", "swelling", "pain", "numbness"],
+      "redFlags": ["neurotoxic", "cobra", "viper", "krait", "breathing difficulty", "drooping eyelids", "bleeding from gums"],
+      "rules": {
+        "High": {
+          "condition": "Contains ANY keyword or redFlag",
+          "action": "MEDICAL EMERGENCY: Suspected Snake Bite. Go to the nearest hospital with Anti-Snake Venom (ASV) immediately.",
+          "firstAid": "Keep the limb completely still. DO NOT tie a tight tourniquet. DO NOT cut or suck the wound."
+        }
+      }
+    }
+  ]
+}
